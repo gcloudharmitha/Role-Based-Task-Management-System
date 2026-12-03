@@ -40,6 +40,22 @@ cd server && npm test
 | Employee | esha@, ethan@, eva@, ejaz@rbtms.test |
 | Inactive employee | ivan@rbtms.test |
 
+## Screenshots
+
+| | |
+|---|---|
+| **Login** ![Login](docs/screenshots/01-login.png) | **Admin dashboard** ![Admin dashboard](docs/screenshots/02-admin-dashboard.png) |
+| **User management (Admin)** ![Users](docs/screenshots/03-users-admin.png) | **Manager: tasks and create form** ![Manager tasks](docs/screenshots/05-manager-tasks.png) |
+| **Employee: own tasks and status** ![Employee tasks](docs/screenshots/07-employee-tasks.png) | **Task detail with comments** ![Comments](docs/screenshots/09-task-comments.png) |
+
+### Required scenarios
+| Scenario | Result | Screenshot |
+|---|---|---|
+| Employee opens a restricted page (Admin area) | 403 / "Access denied" | ![Denied](docs/screenshots/08-employee-denied.png) |
+| Admin changes their own status or role | 403 "You cannot change your own status" | ![Self change](docs/screenshots/04-self-change-blocked.png) |
+| Assigning a task to an inactive employee | 422 error shown in the UI | ![Inactive assign](docs/screenshots/06-inactive-assign-422.png) |
+| All scenarios, automated | 37 tests passing | ![Tests](docs/screenshots/10-tests-passing.png) |
+
 ## API (base `/api`)
 | Area | Endpoints |
 |---|---|
@@ -53,4 +69,5 @@ cd server && npm test
 Status codes: 401 not authenticated / deactivated, 403 wrong role, 404 task outside your scope (hidden),
 422 business-rule violation (e.g. assigning to an inactive user), 429 rate limited.
 
-_Screenshots and the implementation/challenges write-up will be added at the end._
+## Write-up
+See [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) for the implementation summary and challenges.
