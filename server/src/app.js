@@ -16,7 +16,9 @@ app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 app.use("/api", generalLimiter);
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/dashboards", require("./routes/dashboards"));
+app.use("/api/users", require("./routes/users"));
 app.use("/api/tasks", require("./routes/tasks"));
+app.use("/api/audit-logs", require("./routes/auditLogs"));
 app.use("/api", (_req, _res, next) => next(new AppError(404, "Route not found")));
 app.use(errorHandler);
 
