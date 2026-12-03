@@ -56,6 +56,11 @@ cd server && npm test
 | Assigning a task to an inactive employee | 422 error shown in the UI | ![Inactive assign](docs/screenshots/06-inactive-assign-422.png) |
 | All scenarios, automated | 37 tests passing | ![Tests](docs/screenshots/10-tests-passing.png) |
 
+## Task priority filtering
+The dashboard has an All / Low / Medium / High / Urgent filter. It calls `GET /tasks?priority=...`, and the server
+combines the priority with the user's visibility scope: Admin sees all tasks, a Manager sees their own and their team's,
+an Employee sees only tasks assigned to them. Filtering only reads data. Tests: `server/tests/priority-filter.test.js`.
+
 ## API (base `/api`)
 | Area | Endpoints |
 |---|---|

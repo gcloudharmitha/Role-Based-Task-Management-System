@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "../api";
 import { useAuth } from "../auth";
 import { card, Err } from "../ui";
+import PriorityTasks from "../PriorityTasks";
 
 const Stat = ({ label, value }) => (
   <div className={card}><p className="text-sm text-slate-500">{label}</p><p className="text-3xl font-semibold mt-1">{value ?? 0}</p></div>
@@ -30,6 +31,7 @@ export default function Dashboard() {
           <Stat label="Done" value={d.tasksByStatus.DONE} />
         </div>
       )}
+      <PriorityTasks />
     </div>
   );
 }
