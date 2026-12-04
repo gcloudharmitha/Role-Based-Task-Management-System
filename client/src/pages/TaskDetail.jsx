@@ -1,3 +1,4 @@
+import { Avatar, useToast } from "../ui";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api";
@@ -5,6 +6,7 @@ import { useAuth } from "../auth";
 import { Badge, btn, card, Err, input, PRIORITY_COLORS, STATUS_COLORS } from "../ui";
 
 export default function TaskDetail() {
+  const toast = useToast();
   const { id } = useParams();
   const { user } = useAuth();
   const [task, setTask] = useState(null);
@@ -25,7 +27,7 @@ export default function TaskDetail() {
   const isOwner = user.role === "MANAGER" && task && task.createdBy.id === user.id;
   useEffect(() => { if (isOwner) api("/users/team").then((d) => setTeam(d.users)); }, [isOwner]);
 
-  const run = async (fn) => { setErr(""); try { await fn(); await load(); } catch (e) { setErr(e.message); } };
+  const run = async (fn) => { try { await fn(); toast("Saved"); await load(); } catch (e) { toast(e.message, "error"); } };
   const addComment = (e) => {
     e.preventDefault();
     run(async () => { await api(`/tasks/${id}/comments`, { method: "POST", body: { body: text } }); setText(""); });

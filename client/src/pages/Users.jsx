@@ -1,3 +1,4 @@
+import { Avatar, useToast } from "../ui";
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
 import { useAuth } from "../auth";
@@ -7,6 +8,7 @@ const ROLES = ["ADMIN", "MANAGER", "EMPLOYEE"];
 const EMPTY = { name: "", email: "", password: "", role: "EMPLOYEE", managerId: "" };
 
 export default function Users() {
+  const toast = useToast();
   const { user: me } = useAuth();
   const [all, setAll] = useState([]);
   const [f, setF] = useState({ q: "", role: "" });
@@ -22,7 +24,7 @@ export default function Users() {
   const shown = all.filter((u) => (!f.role || u.role === f.role) && (!f.q || `${u.name} ${u.email}`.toLowerCase().includes(f.q.toLowerCase())));
   const nameOf = (id) => all.find((u) => u.id === id)?.name ?? "—";
 
-  const run = async (fn) => { setErr(""); try { await fn(); await load(); } catch (e) { setErr(e.message); } };
+  const run = async (fn) => { try { await fn(); toast("Saved"); await load(); } catch (e) { toast(e.message, "error"); } };
   const create = (e) => {
     e.preventDefault();
     run(async () => {
@@ -76,7 +78,7 @@ export default function Users() {
               const self = u.id === me.id;
               return (
                 <tr key={u.id} className="border-b last:border-0">
-                  <td className="p-3 font-medium">{u.name}{self && <span className="text-slate-400"> (you)</span>}</td>
+                  <td className="p-3 font-medium"><span className="inline-flex items-center gap-2"><Avatar name={u.name} />{u.name}</span>{self && <span className="text-slate-400"> (you)</span>}</td>
                   <td>{u.email}</td>
                   <td>
                     <div className="flex items-center gap-2">
