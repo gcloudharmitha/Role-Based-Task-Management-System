@@ -2,8 +2,13 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
 import { useAuth } from "../auth";
+<<<<<<< HEAD
 import { attention } from "../Bell";
 import { Bars, card, Donut, Empty, Err, Icon, Skeleton } from "../ui";
+=======
+import { card, Err } from "../ui";
+import PriorityTasks from "../PriorityTasks";
+>>>>>>> origin/feature/task-priority-filter
 
 const Stat = ({ label, value, icon, tone }) => (
   <div className={`${card} flex items-center gap-4 hover:shadow-md transition`}>
@@ -107,6 +112,7 @@ export default function Dashboard() {
           </div>
         </>
       )}
+      <PriorityTasks />
     </div>
   );
 }
