@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate, NavLink, Outlet } from "react-router-dom";
 import { AuthProvider, useAuth } from "./auth";
-import { Avatar, Badge, Icon, ROLE_COLORS, ToastProvider } from "./ui";
+import { Avatar, Badge, Icon, ROLE_COLORS, ThemeToggle, ToastProvider } from "./ui";
+import Bell from "./Bell";
+import Board from "./pages/Board";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Tasks from "./pages/Tasks";
@@ -11,7 +13,7 @@ function Layout() {
   const { user, loading, logout } = useAuth();
   if (loading) return <p className="p-8">Loading…</p>;
   if (!user) return <Navigate to="/login" replace />;
-  const links = [["/", "Dashboard", "dashboard"], ["/tasks", "Tasks", "tasks"], ...(user.role === "ADMIN" ? [["/users", "Users", "users"]] : [])];
+  const links = [["/", "Dashboard", "dashboard"], ["/tasks", "Tasks", "tasks"], ["/board", "Board", "board"], ...(user.role === "ADMIN" ? [["/users", "Users", "users"]] : [])];
   return (
     <div className="flex min-h-screen">
       <aside className="w-16 md:w-60 bg-sidebar text-slate-300 flex flex-col p-3 md:p-4 gap-1 sticky top-0 h-screen">
@@ -35,7 +37,7 @@ function Layout() {
           </button>
         </div>
       </aside>
-      <main className="flex-1 min-w-0 p-4 md:p-8"><div className="max-w-6xl mx-auto pop"><Outlet /></div></main>
+      <main className="flex-1 min-w-0 p-4 md:p-8"><div className="max-w-6xl mx-auto"><div className="flex justify-end items-center gap-2 mb-4"><ThemeToggle /><Bell /></div><div className="pop"><Outlet /></div></div></main>
     </div>
   );
 }
@@ -63,6 +65,7 @@ export default function App() {
             <Route index element={<Dashboard />} />
             <Route path="tasks" element={<Tasks />} />
             <Route path="tasks/:id" element={<TaskDetail />} />
+            <Route path="board" element={<Board />} />
             <Route path="users" element={<Guard roles={["ADMIN"]}><Users /></Guard>} />
             <Route path="*" element={<p className="mt-24 text-center text-slate-500">Page not found</p>} />
           </Route>

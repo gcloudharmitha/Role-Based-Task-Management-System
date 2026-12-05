@@ -27,6 +27,10 @@ const ICONS = {
   x: "M6 6l12 12M18 6L6 18",
   search: "M21 21l-4.3-4.3M17 11a6 6 0 11-12 0 6 6 0 0112 0z",
   alert: "M12 8v5m0 3h.01M12 3l10 18H2z",
+  moon: "M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z",
+  sun: "M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  bell: "M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8zM13.7 21a2 2 0 01-3.4 0",
+  board: "M4 4h5v16H4zM10 4h5v10h-5zM16 4h4v13h-4z",
   shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
 };
 export const Icon = ({ name, className = "w-5 h-5" }) => (
@@ -87,3 +91,51 @@ export function ToastProvider({ children }) {
     </ToastCtx.Provider>
   );
 }
+
+export function ThemeToggle() {
+  const [dark, setDark] = useState(document.documentElement.classList.contains("dark"));
+  const flip = () => {
+    const v = !dark;
+    document.documentElement.classList.toggle("dark", v);
+    localStorage.setItem("rbtms_theme", v ? "dark" : "light");
+    setDark(v);
+  };
+  return (
+    <button onClick={flip} title="Toggle dark mode" className="w-9 h-9 rounded-lg border border-slate-200 bg-white flex items-center justify-center hover:bg-slate-50 transition">
+      <Icon name={dark ? "sun" : "moon"} className="w-4 h-4" />
+    </button>
+  );
+}
+
+// data: [{ label, value, color (hex) }]
+export function Donut({ data, size = 140 }) {
+  const total = data.reduce((s, d) => s + d.value, 0) || 1;
+  const r = 52, c = 2 * Math.PI * r;
+  let off = 0;
+  return (
+    <svg viewBox="0 0 140 140" width={size} height={size} className="-rotate-90 shrink-0">
+      <circle cx="70" cy="70" r={r} fill="none" stroke="#e2e8f0" strokeWidth="16" />
+      {data.map((d) => {
+        const len = (d.value / total) * c;
+        const el = <circle key={d.label} cx="70" cy="70" r={r} fill="none" stroke={d.color} strokeWidth="16" strokeDasharray={`${len} ${c - len}`} strokeDashoffset={-off} className="transition-all duration-700" />;
+        off += len;
+        return el;
+      })}
+    </svg>
+  );
+}
+
+// rows: [{ label, value, color (tailwind bg class) }]
+export const Bars = ({ rows }) => {
+  const max = Math.max(1, ...rows.map((r) => r.value));
+  return (
+    <div className="space-y-3">
+      {rows.map((r) => (
+        <div key={r.label}>
+          <div className="flex justify-between text-sm mb-1"><span>{r.label}</span><span className="text-slate-500">{r.value}</span></div>
+          <div className="h-2 rounded-full bg-slate-100 overflow-hidden"><div className={`h-full rounded-full ${r.color} transition-all duration-700`} style={{ width: `${(r.value / max) * 100}%` }} /></div>
+        </div>
+      ))}
+    </div>
+  );
+};
