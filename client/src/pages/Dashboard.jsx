@@ -4,6 +4,7 @@ import { api } from "../api";
 import { useAuth } from "../auth";
 import { attention } from "../Bell";
 import { Bars, card, Donut, Empty, Err, Icon, Skeleton } from "../ui";
+import PriorityTasks from "../PriorityTasks";
 
 const Stat = ({ label, value, icon, tone }) => (
   <div className={`${card} flex items-center gap-4 hover:shadow-md transition`}>
@@ -105,6 +106,7 @@ export default function Dashboard() {
               )}
             </div>
           </div>
+        <PriorityTasks />
         </>
       )}
     </div>
